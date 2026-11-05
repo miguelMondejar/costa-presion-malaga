@@ -1,0 +1,18 @@
+{
+  "name": "CostaPresión Málaga",
+  "short_name": "CostaPresión",
+  "description": "Bombeo · Fontanería · Mantenimiento en Málaga.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2E4F",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/costa-presion-malaga.jpeg",
+      "sizes": "1152x768",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

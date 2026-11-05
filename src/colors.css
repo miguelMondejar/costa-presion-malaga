@@ -1,0 +1,15 @@
+/* CostaPresión Málaga brand colors */
+:root {
+  --color-primary: #0B2E4F;
+  --color-secondary: #38A9DC;
+  --color-secondary-dark: #C9A646;
+  --color-gold: #C9A646;
+  --color-dark: #1A1A1A;
+  --color-white: #FFFFFF;
+  --color-whatsapp: #25d366;
+  --color-gray-100: #F3F4F6;
+  --color-gray-300: #D1D5DB;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+}

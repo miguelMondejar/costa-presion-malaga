@@ -1,0 +1,11 @@
+User-agent: *
+
+Allow: /
+
+# Bloquear archivos internos
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+
+# Sitemap
+Sitemap: https://costapresionmalaga.com/sitemap.xml
