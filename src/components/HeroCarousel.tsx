@@ -86,11 +86,11 @@ export default function HeroCarousel() {
         />
       ))}
       <div className="absolute inset-0 bg-gradient-to-r from-[#071d33]/90 via-[#0b2f6b]/65 to-[#0b2f6b]/20" />
-      <div className="relative z-10 flex min-h-[30rem] flex-col justify-center px-6 py-14 text-white sm:min-h-[34rem] sm:px-12 lg:max-w-3xl lg:px-16">
+      <div className="relative z-10 flex min-h-[30rem] flex-col justify-center px-5 py-14 text-white sm:min-h-[34rem] sm:px-12 lg:max-w-3xl lg:px-16">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-sky-200 sm:text-sm">
           {SLIDES[activeSlide].title}
         </p>
-        <h1 className="max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+        <h1 className="max-w-2xl text-[clamp(1.25rem,7vw,1.5rem)] font-extrabold leading-tight sm:text-5xl lg:text-6xl">
           Bombeo, fontanería y mantenimiento en Málaga
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
@@ -109,16 +109,16 @@ export default function HeroCarousel() {
         </a>
       </div>
 
-      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2 sm:bottom-6 sm:right-6">
+      <div className="absolute bottom-4 right-3 z-20 flex items-center gap-1 sm:bottom-6 sm:right-6 sm:gap-2">
         <button
           type="button"
           onClick={() => moveSlide(-1)}
           aria-label="Imagen anterior"
-          className="carousel-control"
+          className="carousel-control h-11 w-11 sm:h-10 sm:w-10"
         >
           <FontAwesomeIcon icon={faArrowLeft} aria-hidden="true" />
         </button>
-        <div className="flex items-center gap-1.5 px-1" aria-label="Seleccionar imagen">
+        <div className="hidden items-center gap-1.5 px-1 sm:flex" aria-label="Seleccionar imagen">
           {SLIDES.map((slide, index) => (
             <button
               key={slide.src}
@@ -136,7 +136,7 @@ export default function HeroCarousel() {
           type="button"
           onClick={() => moveSlide(1)}
           aria-label="Imagen siguiente"
-          className="carousel-control"
+          className="carousel-control h-11 w-11 sm:h-10 sm:w-10"
         >
           <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
         </button>
@@ -145,7 +145,7 @@ export default function HeroCarousel() {
           onClick={() => setUserPaused((value) => !value)}
           aria-label={userPaused ? "Reanudar carrusel" : "Pausar carrusel"}
           aria-pressed={userPaused}
-          className="carousel-control"
+          className="carousel-control h-11 w-11 sm:h-10 sm:w-10"
         >
           <FontAwesomeIcon icon={userPaused ? faPlay : faPause} aria-hidden="true" />
         </button>

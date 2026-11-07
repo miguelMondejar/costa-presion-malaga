@@ -2,14 +2,12 @@ import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBars,
-  faEnvelope,
   faPhone,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Brand from "./Brand";
 import {
-  emailHref,
   phoneHref,
   SITE_CONFIG,
   whatsappHref,
@@ -144,15 +142,6 @@ export default function Header() {
             </nav>
 
             <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
-              {emailHref && (
-                <a
-                  href={emailHref}
-                  aria-label="Enviar email"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-50 text-brand-action transition-all hover:-translate-y-0.5 hover:bg-brand-action hover:text-white hover:shadow-md"
-                >
-                  <FontAwesomeIcon icon={faEnvelope} size="lg" aria-hidden="true" />
-                </a>
-              )}
               {whatsappHref && (
                 <a
                   href={whatsappHref}
@@ -250,25 +239,6 @@ export default function Header() {
                     </li>
                   );
                 })}
-                {emailHref && (
-                  <>
-                    <li
-                      className="my-1 h-px w-full bg-brand-gold/60"
-                      aria-hidden="true"
-                    />
-                    <li className="grid grid-cols-2 gap-2">
-                      {emailHref && (
-                        <a
-                          href={emailHref}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-sky-50 py-3 font-semibold text-brand-action"
-                        >
-                          <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
-                          Email
-                        </a>
-                      )}
-                    </li>
-                  </>
-                )}
               </ul>
             </div>
           </nav>

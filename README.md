@@ -14,11 +14,3 @@ npm install
 Copy-Item .env.example .env.local
 npm run dev
 ```
-
-Completa `.env.local` con los datos de EmailJS. Para probar y compilar:
-
-```bash
-npm test
-npm run typecheck
-npm run build
-```
