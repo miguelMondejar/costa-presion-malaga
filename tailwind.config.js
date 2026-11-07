@@ -1,24 +1,17 @@
-/** @type {import('tailwindcss').Config} */
-
-import { COLORS } from './src/utils/colorConfig.js';
-
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        primary: COLORS.primary,
-        secondary: COLORS.secondary,
-        'secondary-dark': COLORS.secondaryDark,
-        gold: COLORS.gold,
-        dark: COLORS.dark,
-        white: COLORS.white,
-        whatsapp: COLORS.whatsapp,
+        "brand-navy": "#0B2F6B",
+        "brand-sky": "#0E8FD0",
+        "brand-action": "#0875A8",
+        "brand-gold": "#B8934A",
+      },
+      fontFamily: {
+        sans: ["ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },
   plugins: [],
-}
+};

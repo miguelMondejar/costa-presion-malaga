@@ -1,21 +1,24 @@
 # CostaPresión Málaga
 
-Sitio web de CostaPresión Málaga, dedicado a servicios de bombeo, fontanería y mantenimiento. Desarrollado con React y Vite.
+Web corporativa hecha con React, TypeScript, Vite y Tailwind CSS. Se publica como sitio estático y utiliza EmailJS para enviar solicitudes de presupuesto.
 
 ## Requisitos
 
-- Node.js
-- npm
+- Node.js 20.19 o posterior y npm
+- Cuenta de EmailJS con un servicio y dos plantillas: aviso y confirmación
 
-## Iniciar en desarrollo
+## Desarrollo
 
 ```bash
 npm install
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-## Compilar para producción
+Completa `.env.local` con los datos de EmailJS. Para probar y compilar:
 
 ```bash
+npm test
+npm run typecheck
 npm run build
 ```
