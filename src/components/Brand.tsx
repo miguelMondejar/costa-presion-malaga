@@ -1,10 +1,6 @@
 import { useState } from "react";
 
-type BrandProps = {
-  compact?: boolean;
-};
-
-export default function Brand({ compact = false }: BrandProps) {
+export default function Brand() {
   const [logoAvailable, setLogoAvailable] = useState(true);
 
   return (

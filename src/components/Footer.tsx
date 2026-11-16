@@ -17,7 +17,11 @@ const LEGAL_LINKS = [
 const linkClassName =
   "text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold";
 
-export default function Footer() {
+type FooterProps = {
+  onCookieSettingsClick: () => void;
+};
+
+export default function Footer({ onCookieSettingsClick }: FooterProps) {
   return (
     <footer className="bg-[#08264f] text-white">
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
@@ -111,6 +115,15 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={onCookieSettingsClick}
+                  className={`${linkClassName} text-left`}
+                >
+                  Preferencias de privacidad
+                </button>
+              </li>
             </ul>
           </nav>
         </div>

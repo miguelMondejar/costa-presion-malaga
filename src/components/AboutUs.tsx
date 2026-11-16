@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowDown, faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { SERVICES } from "../config/services";
+import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import { SITE_CONFIG } from "../config/siteConfig";
 import { navigateToSection } from "../config/navigation";
 import HeroCarousel from "./HeroCarousel";

@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { isConfigured, SITE_CONFIG } from "./src/config/siteConfig";
-import { SECTION_ROUTES } from "./src/config/navigation";
+import { siteOrigin } from "./src/config/seo";
 
 function companyMetadata(emailJsEnv: Record<string, string>): Plugin {
   const domain = (() => {
@@ -32,7 +32,10 @@ function companyMetadata(emailJsEnv: Record<string, string>): Plugin {
         );
       }
       if (isConfigured(SITE_CONFIG.domain) && !domain) {
-        this.warn("El dominio de src/config/siteConfig.ts no es una URL HTTPS válida.");
+        this.error("El dominio de src/config/siteConfig.ts debe ser una URL HTTPS válida.");
+      }
+      if (!domain) {
+        this.error("Configura el dominio HTTPS real antes de generar la versión de producción.");
       }
       const missingEmailJsSettings = [
         "VITE_EMAILJS_SERVICE_ID",
@@ -54,14 +57,11 @@ function companyMetadata(emailJsEnv: Record<string, string>): Plugin {
       );
     },
     generateBundle() {
-      const sitemapDomain = domain ?? "https://example.invalid";
-      const routes = [
-        "",
-        ...SECTION_ROUTES.map(({ path }) => path.slice(1)),
-        "aviso-legal",
-        "privacidad",
-        "cookies",
-      ];
+      if (!domain) {
+        this.error("No se puede generar el sitemap sin un dominio HTTPS válido.");
+      }
+      const sitemapDomain = domain;
+      const routes = [""];
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
         .map((route) => `  <url><loc>${sitemapDomain}/${route}</loc></url>`)
         .join("\n")}\n</urlset>\n`;

@@ -16,15 +16,15 @@ const LEGAL_CONTENT: Record<LegalPageKind, { title: string; paragraphs: string[]
     paragraphs: [
       `Responsable: ${SITE_CONFIG.legalName} (${SITE_CONFIG.taxId}).`,
       `Los datos facilitados en el formulario se utilizarán para atender y responder a la solicitud de presupuesto. Para ejercer los derechos aplicables, contacta con ${SITE_CONFIG.email}.`,
-      "El formulario transmite los datos mediante EmailJS para gestionar la solicitud y enviar la confirmación. Antes de publicar, revisa la información contractual y de privacidad de EmailJS y completa esta plantilla con los detalles aplicables al tratamiento.",
-      "Los datos se conservarán durante el tiempo necesario para gestionar la solicitud y cumplir las obligaciones legales aplicables. Esta plantilla debe revisarse y completarse antes de publicar el sitio.",
+      "Los datos se conservarán durante el tiempo necesario para gestionar la solicitud y cumplir las obligaciones legales aplicables.",
     ],
   },
   cookies: {
     title: "Política de cookies",
     paragraphs: [
-      "Este sitio no utiliza cookies de analítica ni de publicidad de terceros.",
-      "El alojamiento, la plataforma de correo o servicios activados posteriormente podrían utilizar tecnologías propias. Esta plantilla debe revisarse antes de publicar el sitio.",
+      "Actualmente este sitio no tiene herramientas de analítica ni publicidad configuradas. Las categorías opcionales del panel de preferencias no activan rastreadores por sí solas.",
+      "Guardamos la elección de preferencias en el almacenamiento local del navegador (localStorage) para recordar si se aceptaron o rechazaron categorías opcionales. Este almacenamiento no es una cookie.",
+      "El alojamiento y el servicio de correo podrían tratar datos técnicos al prestar sus servicios. Revisa sus condiciones y actualiza esta política si se incorporan herramientas o cookies adicionales.",
     ],
   },
 };

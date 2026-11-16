@@ -30,25 +30,15 @@ const SLIDES = [
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  const [interactionPaused, setInteractionPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(preference.matches);
-    updatePreference();
-    preference.addEventListener("change", updatePreference);
-    return () => preference.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    if (userPaused || interactionPaused || reducedMotion) return;
+    if (userPaused) return;
 
     const intervalId = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % SLIDES.length);
     }, 6000);
     return () => window.clearInterval(intervalId);
-  }, [userPaused, interactionPaused, reducedMotion]);
+  }, [userPaused]);
 
   const moveSlide = (direction: -1 | 1) => {
     setActiveSlide((current) => (current + direction + SLIDES.length) % SLIDES.length);
@@ -60,14 +50,6 @@ export default function HeroCarousel() {
       role="region"
       aria-roledescription="carrusel"
       aria-label="Imágenes de CostaPresión Málaga"
-      onMouseEnter={() => setInteractionPaused(true)}
-      onMouseLeave={() => setInteractionPaused(false)}
-      onFocus={() => setInteractionPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setInteractionPaused(false);
-        }
-      }}
     >
       {SLIDES.map((slide, index) => (
         <img
@@ -142,7 +124,7 @@ export default function HeroCarousel() {
         </button>
         <button
           type="button"
-          onClick={() => setUserPaused((value) => !value)}
+          onClick={() => setUserPaused((paused) => !paused)}
           aria-label={userPaused ? "Reanudar carrusel" : "Pausar carrusel"}
           aria-pressed={userPaused}
           className="carousel-control h-11 w-11 sm:h-10 sm:w-10"

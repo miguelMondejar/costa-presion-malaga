@@ -1,5 +1,9 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
+import {
+  faEnvelope,
+  faLocationDot,
+  faPhone,
+} from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   SITE_CONFIG,
@@ -45,6 +49,15 @@ export default function Contact() {
             value={SITE_CONFIG.phone}
             href={phoneHref}
           />
+          {mapHref && (
+            <ContactCard
+              icon={<FontAwesomeIcon icon={faLocationDot} aria-hidden="true" />}
+              label="Dirección"
+              value={`${SITE_CONFIG.address}, ${SITE_CONFIG.locality}`}
+              href={mapHref}
+              external
+            />
+          )}
           <ContactCard
             icon={<FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />}
             label="WhatsApp"
