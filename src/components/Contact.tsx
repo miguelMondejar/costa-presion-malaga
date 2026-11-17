@@ -32,8 +32,9 @@ export default function Contact() {
             Estamos en Málaga. Hablemos.
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600">
-            Elige el canal que te resulte más cómodo para consultar sobre
-            nuestros servicios o tu solicitud de presupuesto.
+            Atendemos consultas de particulares, comunidades de propietarios,
+            residenciales, urbanizaciones y negocios. Elige el canal que te resulte
+            más cómodo para hablar sobre tus instalaciones o pedir presupuesto.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

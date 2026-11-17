@@ -15,11 +15,12 @@ export default function Services() {
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
           <p className="eyebrow">Qué hacemos</p>
           <h2 id="services-title" className="mt-3 text-3xl font-bold text-brand-navy sm:text-4xl">
-            Servicios para tu hogar o negocio
+            Servicios para viviendas, comunidades y negocios
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600">
-            Atención para sistemas de bombeo, fontanería e instalaciones
-            hidráulicas en {SITE_CONFIG.locality}.
+            Bombeo, fontanería y mantenimiento para particulares, comunidades de
+            propietarios, complejos residenciales, urbanizaciones y empresas en{" "}
+            {SITE_CONFIG.locality}.
           </p>
         </div>
 

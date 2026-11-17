@@ -34,7 +34,7 @@ function StructuredData() {
     "@id": `${siteOrigin}/#business`,
     name: SITE_CONFIG.name,
     description:
-      "Fontanería, grupos de presión, bombeo e instalaciones hidráulicas en Málaga.",
+      "Bombeo, fontanería y mantenimiento para comunidades de propietarios, complejos residenciales, urbanizaciones y negocios en Málaga.",
     url: `${siteOrigin}/`,
     image: `${siteOrigin}/costa-presion-malaga.jpeg`,
     ...(address && { address }),

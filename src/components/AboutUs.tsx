@@ -21,10 +21,9 @@ export default function AboutUs() {
             </h2>
             <p className="mt-5 leading-relaxed text-slate-600">
               Atendemos necesidades de bombeo, fontanería e instalaciones
-              hidráulicas en {SITE_CONFIG.locality}. Trabajamos con
-              particulares y con
-              empresas, hoteles, comercios y otros negocios que necesitan
-              atención para sus instalaciones de agua.
+              hidráulicas en {SITE_CONFIG.locality} para particulares, comunidades
+              de propietarios, complejos residenciales, urbanizaciones y negocios
+              como hoteles y comercios.
             </p>
             <p className="mt-3 font-semibold text-slate-700">{SITE_CONFIG.slogan}</p>
           </div>

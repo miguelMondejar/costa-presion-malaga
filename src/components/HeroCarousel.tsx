@@ -23,7 +23,7 @@ const SLIDES = [
   {
     src: "/images/trabajo.webp",
     alt: "Trabajo técnico en una instalación, imagen de stock temporal",
-    title: "Servicio para hogares y negocios",
+    title: "Servicio para viviendas y comunidades",
   },
 ];
 
@@ -76,8 +76,9 @@ export default function HeroCarousel() {
           Bombeo, fontanería y mantenimiento en Málaga
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-          Soluciones para viviendas, empresas, hoteles y comercios. Cuéntanos
-          qué necesitas y te ayudamos a valorar el trabajo.
+          Atendemos viviendas, comunidades de propietarios, complejos residenciales,
+          urbanizaciones y negocios. Cuéntanos qué necesitas y te ayudamos a valorar
+          el trabajo.
         </p>
         <a
           href="/presupuesto"

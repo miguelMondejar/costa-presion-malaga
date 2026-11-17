@@ -52,8 +52,8 @@ export default function Footer({ onCookieSettingsClick }: FooterProps) {
               <Brand />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
-              {SITE_CONFIG.slogan}. Atención cercana para viviendas, comunidades y negocios en{" "}
-              {SITE_CONFIG.locality}.
+              {SITE_CONFIG.slogan} para particulares, comunidades de propietarios,
+              residenciales, urbanizaciones y negocios de {SITE_CONFIG.locality}.
             </p>
           </div>
 

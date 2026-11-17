@@ -139,8 +139,9 @@ export default function QuoteForm() {
             Cuéntanos qué necesitas
           </h2>
           <p className="mt-5 leading-relaxed text-slate-600">
-            Déjanos los datos del trabajo y nos pondremos en contacto contigo
-            para atender tu solicitud.
+            Trabajamos con particulares, comunidades de propietarios, residenciales,
+            urbanizaciones y negocios. Cuéntanos qué necesita tu instalación y nos
+            pondremos en contacto contigo.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-slate-500">
             Los campos marcados con <span className="text-red-700">*</span> son

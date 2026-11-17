@@ -32,9 +32,9 @@ const siteOrigin = (() => {
   }
 })();
 const homeMetadata = {
-  title: `Fontanería, bombeo y mantenimiento en Málaga | ${SITE_CONFIG.name}`,
+  title: `Bombeo y fontanería para comunidades en Málaga | ${SITE_CONFIG.name}`,
   description:
-    "Fontanería, grupos de presión, bombeo e instalaciones hidráulicas en Málaga para viviendas y negocios. Cuéntanos qué necesitas y solicita presupuesto.",
+    "Grupos de presión, bombeo, fontanería y mantenimiento en Málaga para comunidades de propietarios, residenciales, urbanizaciones y negocios. Solicita presupuesto.",
 };
 
 export function getSeoMetadata(pathname: string): SeoMetadata {
