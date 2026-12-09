@@ -10,6 +10,7 @@ import {
   emailHref,
   isConfigured,
   phoneHref,
+  phoneSecondaryHref,
   whatsappHref,
 } from "../config/siteConfig";
 
@@ -37,7 +38,7 @@ export default function Contact() {
             más cómodo para hablar sobre tus instalaciones o pedir presupuesto.
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <ContactCard
             icon={<FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />}
             label="Email"
@@ -46,9 +47,15 @@ export default function Contact() {
           />
           <ContactCard
             icon={<FontAwesomeIcon icon={faPhone} aria-hidden="true" />}
-            label="Teléfono"
+            label="Teléfono principal"
             value={SITE_CONFIG.phone}
             href={phoneHref}
+          />
+          <ContactCard
+            icon={<FontAwesomeIcon icon={faPhone} aria-hidden="true" />}
+            label="Teléfono secundario"
+            value={SITE_CONFIG.phoneSecondary}
+            href={phoneSecondaryHref}
           />
           {mapHref && (
             <ContactCard
@@ -88,7 +95,7 @@ function ContactCard({ icon, label, value, href, external = false }: ContactCard
       </span>
       <span className="min-w-0">
         <span className="block text-sm font-medium text-slate-500">{label}</span>
-        <span className="mt-1 block break-all font-semibold leading-snug text-brand-navy">
+        <span className="mt-1 block break-words font-semibold leading-snug text-brand-navy">
           {value}
         </span>
       </span>

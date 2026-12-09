@@ -63,6 +63,8 @@ export default function QuoteForm() {
         phone: values.phone.trim(),
         email: values.email.trim(),
         locality: values.locality.trim(),
+        address: values.address.trim(),
+        postalCode: values.postalCode.trim(),
         service: values.service,
         message: values.message.trim(),
         company_name: SITE_CONFIG.name,
@@ -155,12 +157,17 @@ export default function QuoteForm() {
           noValidate
           className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
+          <fieldset>
+            <legend className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-brand-action">
+              1. Tus datos de contacto
+            </legend>
+            <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Nombre" required error={fieldError("name")} id="quote-name">
               <input
                 id="quote-name"
                 name="name"
                 autoComplete="name"
+                placeholder="Nombre de contacto"
                 maxLength={QUOTE_LIMITS.name}
                 value={values.name}
                 onChange={handleTextChange("name")}
@@ -176,6 +183,7 @@ export default function QuoteForm() {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
+                placeholder="600 000 000"
                 maxLength={QUOTE_LIMITS.phone}
                 value={values.phone}
                 onChange={handleTextChange("phone")}
@@ -184,13 +192,14 @@ export default function QuoteForm() {
                 className={sharedInputClass}
               />
             </Field>
-            <Field label="Email" required error={fieldError("email")} id="quote-email">
+            <Field label="Email" required error={fieldError("email")} id="quote-email" className="sm:col-span-2">
               <input
                 id="quote-email"
                 name="email"
                 type="email"
                 inputMode="email"
                 autoComplete="email"
+                placeholder="nombre@mail.com"
                 maxLength={QUOTE_LIMITS.email}
                 value={values.email}
                 onChange={handleTextChange("email")}
@@ -199,16 +208,73 @@ export default function QuoteForm() {
                 className={sharedInputClass}
               />
             </Field>
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-7 border-t border-slate-200 pt-6">
+            <legend className="mb-4 pr-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-action">
+              2. Ubicación del trabajo
+            </legend>
+            <div className="grid gap-5 sm:grid-cols-[1fr_8rem]">
+            <Field
+              label="Dirección"
+              required
+              error={fieldError("address")}
+              id="quote-address"
+              className="sm:col-span-2"
+            >
+              <input
+                id="quote-address"
+                name="address"
+                type="text"
+                autoComplete="street-address"
+                maxLength={QUOTE_LIMITS.address}
+                value={values.address}
+                onChange={handleTextChange("address")}
+                aria-invalid={Boolean(fieldError("address"))}
+                aria-describedby={
+                  fieldError("address") ? "quote-address-error" : undefined
+                }
+                placeholder="Calle, número, piso o portal"
+                className={sharedInputClass}
+              />
+            </Field>
+            <Field
+              label="Código postal"
+              required
+              error={fieldError("postalCode")}
+              id="quote-postal-code"
+            >
+              <input
+                id="quote-postal-code"
+                name="postalCode"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{5}"
+                placeholder="29001"
+                autoComplete="postal-code"
+                maxLength={QUOTE_LIMITS.postalCode}
+                value={values.postalCode}
+                onChange={handleTextChange("postalCode")}
+                aria-invalid={Boolean(fieldError("postalCode"))}
+                aria-describedby={
+                  fieldError("postalCode") ? "quote-postal-code-error" : undefined
+                }
+                className={sharedInputClass}
+              />
+            </Field>
             <Field
               label="Localidad"
               required
               error={fieldError("locality")}
               id="quote-locality"
+              className="sm:col-span-2"
             >
               <input
                 id="quote-locality"
                 name="locality"
                 autoComplete="address-level2"
+                placeholder="Málaga"
                 maxLength={QUOTE_LIMITS.locality}
                 value={values.locality}
                 onChange={handleTextChange("locality")}
@@ -217,6 +283,14 @@ export default function QuoteForm() {
                 className={sharedInputClass}
               />
             </Field>
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-7 border-t border-slate-200 pt-6">
+            <legend className="mb-4 pr-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-action">
+              3. Datos del trabajo
+            </legend>
+            <div className="grid gap-5 sm:grid-cols-2">
             <Field
               label="Tipo de servicio"
               required
@@ -252,6 +326,7 @@ export default function QuoteForm() {
                 id="quote-message"
                 name="message"
                 rows={5}
+                placeholder="Cuéntanos qué necesitas y cualquier detalle que consideres relevante."
                 maxLength={QUOTE_LIMITS.message}
                 value={values.message}
                 onChange={handleTextChange("message")}
@@ -267,7 +342,8 @@ export default function QuoteForm() {
                 {values.message.length}/{QUOTE_LIMITS.message}
               </span>
             </Field>
-          </div>
+            </div>
+          </fieldset>
 
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="quote-website">No rellenes este campo</label>

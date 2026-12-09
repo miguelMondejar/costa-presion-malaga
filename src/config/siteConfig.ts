@@ -2,13 +2,14 @@ export const SITE_CONFIG = {
   name: "CostaPresión Málaga",
   slogan: "Bombeo · Fontanería · Mantenimiento",
   email: "info@costapresionmalaga.com",
-  phone: "+34 600 111 222",
-  whatsappNumber: "34600111222",
-  address: "[por definir]",
+  phone: "+34 747 008 328",
+  phoneSecondary: "+34 747 007 166",
+  whatsappNumber: "34747007166",
+  address: "Calle Lombardía, 37",
   locality: "Málaga",
   domain: "https://costapresionmalaga.com/",
   legalName: "Costa Presión Málaga",
-  taxId: "[por definir]",
+  taxId: "F05980271",
   quoteRecipient: "info@costapresionmalaga.com",
 } as const;
 
@@ -19,6 +20,10 @@ export const isConfigured = (value: string): boolean =>
 
 export const phoneHref = isConfigured(SITE_CONFIG.phone)
   ? `tel:${SITE_CONFIG.phone.replace(/[^\d+]/g, "")}`
+  : null;
+
+export const phoneSecondaryHref = isConfigured(SITE_CONFIG.phoneSecondary)
+  ? `tel:${SITE_CONFIG.phoneSecondary.replace(/[^\d+]/g, "")}`
   : null;
 
 export const emailHref = isConfigured(SITE_CONFIG.email)

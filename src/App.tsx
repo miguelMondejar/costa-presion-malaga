@@ -25,6 +25,7 @@ function StructuredData() {
         "@type": "PostalAddress",
         streetAddress: SITE_CONFIG.address,
         addressLocality: SITE_CONFIG.locality,
+        postalCode: "29190",
         addressCountry: "ES",
       }
     : undefined;
@@ -38,7 +39,10 @@ function StructuredData() {
     url: `${siteOrigin}/`,
     image: `${siteOrigin}/costa-presion-malaga.jpeg`,
     ...(address && { address }),
-    ...(isConfigured(SITE_CONFIG.phone) && { telephone: SITE_CONFIG.phone }),
+    telephone: [
+      ...(isConfigured(SITE_CONFIG.phone) ? [SITE_CONFIG.phone] : []),
+      ...(isConfigured(SITE_CONFIG.phoneSecondary) ? [SITE_CONFIG.phoneSecondary] : []),
+    ],
     ...(isConfigured(SITE_CONFIG.email) && { email: SITE_CONFIG.email }),
     areaServed: { "@type": "City", name: SITE_CONFIG.locality },
   };

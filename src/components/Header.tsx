@@ -157,8 +157,8 @@ export default function Header() {
               {phoneHref && (
                 <a
                   href={phoneHref}
-                  aria-label={`Llamar a ${SITE_CONFIG.name}`}
-                  title="Llamar"
+                  aria-label={`Llamar al primer móvil de ${SITE_CONFIG.name}`}
+                  title={SITE_CONFIG.phone}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-sky hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   <FontAwesomeIcon icon={faPhone} size="sm" aria-hidden="true" />
@@ -182,8 +182,8 @@ export default function Header() {
               {phoneHref && (
                 <a
                   href={phoneHref}
-                  aria-label={`Llamar a ${SITE_CONFIG.name}`}
-                  title="Llamar"
+                  aria-label={`Llamar al primer móvil de ${SITE_CONFIG.name}`}
+                  title={SITE_CONFIG.phone}
                   className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-white transition-colors hover:bg-brand-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   <FontAwesomeIcon icon={faPhone} size="sm" aria-hidden="true" />

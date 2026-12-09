@@ -25,17 +25,14 @@ export default function Services() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ id, title, description, icon }, index) => (
+          {SERVICES.map(({ id, title, description, icon }) => (
             <article
               key={id}
               className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-7"
             >
-              <div className="flex items-start justify-between">
+              <div>
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-lg text-brand-sky">
                   <FontAwesomeIcon icon={icon} aria-hidden="true" />
-                </span>
-                <span className="text-sm font-bold tracking-widest text-brand-gold">
-                  0{index + 1}
                 </span>
               </div>
               <h3 className="mt-6 text-xl font-bold text-brand-navy">{title}</h3>
