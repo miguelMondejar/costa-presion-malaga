@@ -11,7 +11,7 @@ export default function Brand() {
     >
       {logoAvailable && (
         <img
-          src="/logo.png"
+          src="/favicon.svg"
           alt=""
           className="h-10 w-auto max-w-28 object-contain sm:h-11 sm:max-w-36"
           onError={() => setLogoAvailable(false)}

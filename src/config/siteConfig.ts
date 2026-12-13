@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   whatsappNumber: "34747007166",
   address: "Calle Lombardía, 37",
   locality: "Málaga",
-  domain: "https://costapresionmalaga.com/",
+  domain: "https://www.costapresionmalaga.com/",
   legalName: "Costa Presión Málaga",
   taxId: "F05980271",
   quoteRecipient: "info@costapresionmalaga.com",
